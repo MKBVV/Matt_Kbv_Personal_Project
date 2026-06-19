@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import FeaturedProjects from "../components/home/FeaturedProjects";
+import { socialLinks } from "../config/links";
 
 export default function Home() {
   const location = useLocation();
@@ -83,12 +84,12 @@ export default function Home() {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/matthew-kbv",
+      href: socialLinks.linkedin,
       description: "View LinkedIn",
     },
     {
       label: "Resume",
-      href: "/Matthew_Dent_Resume.pdf",
+      href: socialLinks.resume,
       description: "View Resume",
     },
   ];
