@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import projects from "../data/projects";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import ProjectCarousel from "../components/projects/ProjectCarousel";
 
 export default function ProjectPage() {
   const { projectId } = useParams();
@@ -43,18 +44,38 @@ export default function ProjectPage() {
               <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
                 {project.description}
               </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+                  {project.role}
+                </span>
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+                  {project.year}
+                </span>
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+                  {project.stack.length} tools
+                </span>
+              </div>
             </div>
 
-            <div className="overflow-hidden rounded-[1.6rem] border border-slate-200 bg-slate-100">
-              {project.image ? (
-                <img
-                  alt={project.imageAlt ?? project.title}
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: project.imagePosition ?? "center" }}
-                  src={project.image}
-                />
-              ) : null}
-            </div>
+            <ProjectCarousel
+              slides={
+                project.gallery?.length
+                  ? project.gallery
+                  : project.image
+                    ? [
+                        {
+                          src: project.image,
+                          alt: project.imageAlt ?? project.title,
+                          position: project.imagePosition ?? "center",
+                          label: "Hero view",
+                          caption: project.title,
+                        },
+                      ]
+                    : []
+              }
+              title={project.title}
+            />
           </div>
         </section>
 
@@ -85,6 +106,10 @@ export default function ProjectPage() {
                 <p>{project.year}</p>
               </div>
               <div>
+                <p className="font-semibold text-slate-950">Focus</p>
+                <p>{project.summary}</p>
+              </div>
+              <div>
                 <p className="font-semibold text-slate-950">Stack</p>
                 <p>{project.stack.join(", ")}</p>
               </div>
@@ -99,18 +124,14 @@ export default function ProjectPage() {
                 ))}
               </div>
               <div className="pt-2 flex gap-3">
-                <a
-                  className="inline-flex rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500"
-                  href={project.links.github}
-                >
-                  GitHub
-                </a>
-                <a
-                  className="inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:border-teal-300 hover:bg-white"
-                  href={project.links.live}
-                >
-                  Live
-                </a>
+                {project.links?.github && (
+                  <a
+                    className="inline-flex rounded-full bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-500"
+                    href={project.links.github}
+                  >
+                    GitHub
+                  </a>
+                )}
               </div>
             </div>
           </aside>
