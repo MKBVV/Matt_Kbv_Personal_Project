@@ -48,12 +48,12 @@ export default function Navbar() {
         </div>
 
         <div className="ml-auto flex items-center gap-4">
-          <a
+          <Link
             className="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 md:inline-block"
-            href="/projects"
+            to="/projects"
           >
             View projects
-          </a>
+          </Link>
           <a
             className="inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
             href="/#contact"
