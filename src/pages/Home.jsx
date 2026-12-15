@@ -79,8 +79,8 @@ export default function Home() {
   const contactLinks = [
     {
       label: "Email",
-      href: "mailto:matt.kbv@gmail.com",
-      description: "matt.kbv@gmail.com",
+      href: "mailto:mattdent3@hotmail.com",
+      description: "mattdent3@hotmail.com",
     },
     {
       label: "LinkedIn",
